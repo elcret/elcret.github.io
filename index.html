@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elizabeth Cret | Electrical Engineering Portfolio</title>
+<meta name="description" content="Portfolio of Elizabeth Cret, electrical engineering student at the University of Detroit Mercy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <a href="#home" class="logo" data-go="home">Elizabeth <em>Cret</em></a>
+  <nav class="tabs" id="tabs">
+    <a href="#home" data-go="home">Home</a>
+    <a href="#projects" data-go="projects">Projects</a>
+    <a href="#about" data-go="about">About</a>
+    <a href="#resume" data-go="resume">Resume</a>
+    <a href="#contact" data-go="contact">Contact</a>
+    <a href="#reflection" data-go="reflection">Reflection</a>
+    <span class="tab-ink" id="tabInk"></span>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
+</header>
+
+<main id="stage">
+
+<!-- ============ HOME ============ -->
+<section class="view" id="home">
+  <div class="hero">
+    <div class="hero-bg" role="img" aria-label="Black and white panorama of the Detroit skyline"></div>
+    <div class="hero-shade"></div>
+
+    <div class="hero-text">
+      <p class="eyebrow reveal" style="--d:.1s">Electrical Engineering <span class="dot"></span> University of Detroit Mercy</p>
+      <h1 class="split" data-text="Engineer in the Making"></h1>
+      <p class="lede reveal" style="--d:1.1s">I'm an electrical engineering student at the University of Detroit Mercy. Most of what I know I learned by building things, testing them, and figuring out how to make them work. Take a look around to see what I've been working on.</p>
+      <div class="cta reveal" style="--d:1.3s">
+        <a href="#projects" data-go="projects" class="btn btn-light">See My Work</a>
+        <a href="#contact" data-go="contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-photo reveal" style="--d:.6s">
+      <div class="arch"><img src="img/me-4095.jpg" alt="Elizabeth Cret in a black blazer"></div>
+      <span class="arch-line"></span>
+    </div>
+
+    <div class="hero-featured reveal" style="--d:1.5s">
+      <p class="mini-label">Featured Work</p>
+      <div class="feat-row">
+        <button class="feat" data-project="robot"><img src="img/robot-1414.jpg" alt="Autonomous robot"><span>Color Tracking Robot</span></button>
+        <button class="feat" data-project="lidar"><img src="img/lidar-4766.jpg" alt="LiDAR gauge"><span>LiDAR Distance Gauge</span></button>
+        <button class="feat" data-project="lamp"><img src="img/lamp-1618.jpg" alt="Smart lamp"><span>Constant Brightness Lamp</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Circuit Design</span><span>Arduino</span><span>MATLAB</span><span>SystemVerilog</span><span>FPGA</span><span>PLC Controls</span><span>Sensors</span><span>Feedback Control</span><span>Op Amp Circuits</span><span>Python</span><span>Technical Writing</span>
+      <span>Circuit Design</span><span>Arduino</span><span>MATLAB</span><span>SystemVerilog</span><span>FPGA</span><span>PLC Controls</span><span>Sensors</span><span>Feedback Control</span><span>Op Amp Circuits</span><span>Python</span><span>Technical Writing</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="view cream" id="projects">
+  <div class="wrap">
+    <div class="view-head">
+      <div>
+        <p class="eyebrow dark">Selected Work</p>
+        <h2>Projects</h2>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip on" data-filter="hardware">Engineering</button>
+        <button class="chip" data-filter="code">Programming</button>
+        <span class="chip-ink" id="chipInk"></span>
+      </div>
+    </div>
+
+    <div class="panel-set">
+      <div class="grid hw on" id="grid-hardware">
+        <!-- filled by script.js -->
+      </div>
+
+      <div class="grid code" id="grid-code">
+        <!-- filled by script.js -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" id="about">
+  <div class="wrap about">
+    <figure class="about-photo">
+      <img src="img/me-2115.jpg" alt="Elizabeth working on the robot with her professor">
+      <figcaption>Working through the robot build with my professor.</figcaption>
+    </figure>
+
+    <div class="about-body">
+      <p class="eyebrow">About Me</p>
+      <h2>A little about me</h2>
+
+      <div class="about-tabs" id="aboutTabs">
+        <button class="on" data-a="a1">Who I Am</button>
+        <button data-a="a2">What I've Built</button>
+        <button data-a="a3">See Me in Action</button>
+      </div>
+
+      <div class="about-panels">
+        <div class="ap on" id="a1">
+          <p>Engineering runs in my family. My dad studied electrical engineering, and growing up around that made me want to know how things work. I still feel that way today.</p>
+          <p>Some of my best learning has happened outside the classroom. Working on projects with my professors and teammates taught me how to plan a build, divide up the work, and figure out what to do when something doesn't work the first time.</p>
+          <p>When I'm not working on a project, I enjoy being outside in nature and spending time with my family.</p>
+        </div>
+        <div class="ap" id="a2">
+          <p>I've built a robot that tracks colors on its own, a LiDAR distance gauge on an FPGA, a lamp that keeps its brightness steady, a photobooth, and a string instrument tuner. Each one had its own challenges, and not everything worked the first time, but figuring out why is usually where I learned the most.</p>
+          <p>Outside of school projects, I also worked a co-op in controls at an automotive plant, where I got to see how engineering works in the real world.</p>
+          <div class="stats">
+            <div><b data-count="2">0</b><span>published research projects</span></div>
+            <div><b data-count="5">0</b><span>hardware builds</span></div>
+            <div><b data-count="4">0</b><span>programming projects</span></div>
+          </div>
+        </div>
+        <div class="ap" id="a3">
+          <div class="vids">
+            <button class="vid" data-yt="a1-d4M4Ytbw"><img src="https://i.ytimg.com/vi/a1-d4M4Ytbw/hqdefault.jpg" alt=""><span class="play"></span><em>Talking Pre-Engineering at OCC</em></button>
+            <button class="vid" data-yt="KhCD6lkLlgg"><img src="https://i.ytimg.com/vi/KhCD6lkLlgg/hqdefault.jpg" alt=""><span class="play"></span><em>A Day as a Lab Assistant</em></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESUME ============ -->
+<section class="view cream" id="resume">
+  <div class="wrap resume">
+    <aside class="r-card">
+      <div class="r-photo"><img src="img/me-0647.jpg" alt="Headshot of Elizabeth Cret"></div>
+      <h3>Elizabeth Cret</h3>
+      <p>Electrical Engineering<br>University of Detroit Mercy<br>Expected May 2028</p>
+      <a class="btn btn-dark" id="resumeLink" href="docs/Elizabeth-Cret-Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+    </aside>
+
+    <div class="r-body">
+      <p class="eyebrow dark">Resume</p>
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li><span class="t-when">Summer 2026</span>
+          <h4>Manufacturing Controls Engineering Co-op</h4>
+          <p class="t-where">General Motors, Flint Engine Operations</p>
+          <p>Worked with the controls engineering team supporting automation on the production lines, including PLC programming and troubleshooting.</p></li>
+        <li><span class="t-when">Current</span>
+          <h4>Teaching Assistant, Engineering Computing</h4>
+          <p class="t-where">University of Detroit Mercy</p>
+          <p>Help first-year engineering students learn MATLAB and Arduino in ENGR 1023.</p></li>
+        <li><span class="t-when">Research</span>
+          <h4>Published Student Research</h4>
+          <p class="t-where">University of Detroit Mercy</p>
+          <p>Presented an autonomous color tracking robot and a LiDAR distance gauge at university research events.</p></li>
+      </ol>
+
+      <div class="r-cols">
+        <div><h5>Leadership</h5>
+          <ul><li>Secretary, IEEE Eta Kappa Nu</li><li>Corresponding Secretary, Tau Beta Pi</li><li>Member, Society of Women Engineers</li></ul></div>
+        <div><h5>Honors</h5>
+          <ul><li>Clare Boothe Luce Scholar</li><li>Academic Award, College of Engineering and Science</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="view dark" id="contact">
+  <div class="wrap contact">
+    <div class="c-left">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's Connect</h2>
+      <p class="c-intro">I'm looking for internship and entry level opportunities in electrical and controls engineering. If you'd like to talk, send me a message.</p>
+      <ul class="c-links">
+        <li><span>Email</span><a id="emailLink" href="#">email</a></li>
+        <li><span>LinkedIn</span><a id="linkedinLink" href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><span>GitHub</span><a href="https://github.com/elcret" target="_blank" rel="noopener">github.com/elcret</a></li>
+      </ul>
+    </div>
+    <form class="c-form" id="contactForm">
+      <label><span>Name</span><input name="name" required></label>
+      <label><span>Email</span><input name="email" type="email" required></label>
+      <label><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+      <button class="btn btn-light" type="submit">Send Message</button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section class="view cream" id="reflection">
+  <div class="wrap memo-wrap">
+    <article class="memo">
+      <p class="eyebrow dark">Reflective Memo</p>
+      <dl class="memo-head">
+        <dt>To</dt><dd>Technical Writing Instructor</dd>
+        <dt>From</dt><dd>Elizabeth Cret</dd>
+        <dt>Date</dt><dd>December 2026</dd>
+        <dt>Subject</dt><dd>Reflection on My E-Portfolio</dd>
+      </dl>
+      <div class="memo-body">
+        <p class="placeholder">Paste your reflective memo here (500+ words).</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span>&copy; 2026 Elizabeth Cret</span>
+  <button id="creditsBtn">Photo Credits</button>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-shade" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="Close">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
