@@ -26,7 +26,7 @@
   <div class="tools">
     <button class="glance-pill" data-glance><span class="pulse"></span>At a Glance</button>
     <button class="cord" id="cord" aria-label="Switch between light and dark" title="Pull for light or dark">
-      <span class="cord-line"></span><span class="cord-knob"></span>
+      <span class="cord-line"></span><span class="cord-knob"></span><span class="cord-tip" id="cordTip">Pull for lights on</span>
     </button>
   </div>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
@@ -102,6 +102,7 @@
       <div class="about-tabs" id="aboutTabs">
         <button class="on" data-a="a1">Who I Am</button>
         <button data-a="a2">What I've Built</button>
+        <button data-a="a4">Where I'm Headed</button>
         <button data-a="a3">See Me in Action</button>
       </div>
 
@@ -109,21 +110,36 @@
         <div class="ap on" id="a1">
           <p>Engineering runs in my family. My dad studied electrical engineering, and growing up around that made me want to know how things work. I still feel that way today.</p>
           <p>Some of my best learning has happened outside the classroom. Working on projects with my professors and teammates taught me how to plan a build, divide up the work, and figure out what to do when something doesn't work the first time.</p>
+          <p>I want to understand how a system works from the inside, and I care just as much about explaining it clearly to the people who use it. That's a big part of why I enjoy technical writing and presenting my work.</p>
           <p>When I'm not working on a project, I enjoy being outside in nature and spending time with my family.</p>
         </div>
         <div class="ap" id="a2">
           <p>I've built a robot that tracks colors on its own, a LiDAR distance gauge on an FPGA, a lamp that keeps its brightness steady, a photobooth, and a string instrument tuner. Each one had its own challenges, and not everything worked the first time, but figuring out why is usually where I learned the most.</p>
+          <p>Along the way I've worked with FPGAs and SystemVerilog, Arduino, sensors, op amp circuits, and feedback control. Two of my projects were presented at university research events, which taught me how to explain my work to people outside my field.</p>
           <p>Outside of school projects, I also worked a co-op in controls at an automotive plant, where I got to see how engineering works in the real world.</p>
-          <div class="stats">
-            <div><b data-count="2">0</b><span>published research projects</span></div>
-            <div><b data-count="5">0</b><span>hardware builds</span></div>
-            <div><b data-count="4">0</b><span>programming projects</span></div>
+          <div class="skills-strip">
+            <h5>Tools and Skills</h5>
+            <div class="sk">
+              <span style="--i:0">FPGA</span><span style="--i:1">SystemVerilog</span><span style="--i:2">Arduino</span><span style="--i:3">MATLAB</span><span style="--i:4">PLC Controls</span><span style="--i:5">Sensors</span><span style="--i:6">Op Amp Circuits</span><span style="--i:7">Feedback Control</span><span style="--i:8">Circuit Design</span><span style="--i:9">Technical Writing</span>
+            </div>
+          </div>
+        </div>
+        <div class="ap" id="a4">
+          <p>Right now I'm focused on getting more hands on experience in industry, especially in controls and automation. My co-op showed me how much I enjoy that kind of work, and I'm heading back for another controls co-op.</p>
+          <p>Long term, I'd like to step into a role where I can mentor or teach new engineers. Some of my biggest growth came from people who took the time to explain things to me, and I want to do the same for others.</p>
+          <p>I'm looking for internships and entry level roles in electrical and controls engineering where I can keep learning and work on real systems.</p>
+          <div class="involve">
+            <h5>Involvement</h5>
+            <div class="g-tags">
+              <span>IEEE Eta Kappa Nu, Secretary</span><span>Tau Beta Pi, Corresponding Secretary</span><span>Society of Women Engineers</span><span>Clare Boothe Luce Scholar</span>
+            </div>
           </div>
         </div>
         <div class="ap" id="a3">
+          <p class="vid-intro">A couple of videos of me talking about engineering and working in the lab. You can find videos of each build on the Projects page.</p>
           <div class="vids">
-            <button class="vid" data-yt="a1-d4M4Ytbw"><img src="https://i.ytimg.com/vi/a1-d4M4Ytbw/hqdefault.jpg" alt=""><span class="play"></span><em>Talking Pre-Engineering at OCC</em></button>
-            <button class="vid" data-yt="KhCD6lkLlgg"><img src="https://i.ytimg.com/vi/KhCD6lkLlgg/hqdefault.jpg" alt=""><span class="play"></span><em>A Day as a Lab Assistant</em></button>
+            <button class="vid" data-yt="a1-d4M4Ytbw"><div class="vthumb"><img src="https://i.ytimg.com/vi/a1-d4M4Ytbw/hqdefault.jpg" alt=""><span class="play"></span></div><em>Talking Pre-Engineering at OCC</em><small>Sharing how I got started in engineering.</small></button>
+            <button class="vid" data-yt="KhCD6lkLlgg"><div class="vthumb"><img src="https://i.ytimg.com/vi/KhCD6lkLlgg/hqdefault.jpg" alt=""><span class="play"></span></div><em>A Day as a Lab Assistant</em><small>A normal day in the Detroit Mercy engineering labs.</small></button>
           </div>
         </div>
       </div>
@@ -197,7 +213,6 @@
 
 <footer class="foot">
   <span>&copy; 2026 Elizabeth Cret</span>
-  <button id="creditsBtn">Photo Credits</button>
 </footer>
 
 <!-- ============ MODAL ============ -->

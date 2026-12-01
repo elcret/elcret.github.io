@@ -170,7 +170,6 @@ function go(id, push = true) {
   footer.classList.toggle("hide", id === "home");
   $("#tabs").classList.remove("open");
   if (push) history.replaceState(null, "", "#" + id);
-  if (id === "about") runCounters();
   setTimeout(() => (window.circuitBuilders || []).forEach(b => b()), 50);
   requestAnimationFrame(() => moveChipInk());
 }
@@ -209,14 +208,18 @@ $$("#chips .chip").forEach(c => c.addEventListener("click", () => {
 $$("#aboutTabs button").forEach(b => b.addEventListener("click", () => {
   $$("#aboutTabs button").forEach(x => x.classList.toggle("on", x === b));
   $$(".ap").forEach(p => p.classList.toggle("on", p.id === b.dataset.a));
-  if (b.dataset.a === "a2") runCounters();
+  if (b.dataset.a === "a2") { const k = $(".sk"); k.classList.remove("go"); void k.offsetWidth; k.classList.add("go"); }
 }));
 
 function runCounters() {
   $$("[data-count]").forEach(el => {
-    const end = +el.dataset.count; let n = 0;
-    el.textContent = "0";
-    const t = setInterval(() => { n++; el.textContent = n; if (n >= end) clearInterval(t); }, 220);
+    const end = +el.dataset.count, t0 = performance.now(), dur = end > 100 ? 1400 : 600;
+    const start = end > 100 ? end - 40 : 0;
+    (function tick(now) {
+      const f = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - f, 3);
+      el.textContent = Math.round(start + (end - start) * e);
+      if (f < 1) requestAnimationFrame(tick);
+    })(t0);
   });
 }
 
@@ -300,19 +303,6 @@ document.addEventListener("click", e => {
   }
 });
 
-/* ---------------- CREDITS ---------------- */
-$("#creditsBtn").addEventListener("click", () => openModal(`
-  <div class="credits">
-    <h3>Photo Credits</h3>
-    <p>All project and personal photos are my own or were taken of me at University of Detroit Mercy events.</p>
-    <p>Other images are from Unsplash and used under the free Unsplash License:</p>
-    <ul>
-      <li>Detroit skyline, home page: photo by Sam Davis on <a href="https://unsplash.com/photos/dc81732e1cbf" target="_blank" rel="noopener">Unsplash</a></li>
-      <li>Programming project images: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></li>
-    </ul>
-    <p>Videos are hosted on my YouTube channel.</p>
-  </div>`));
-
 /* ---------------- LIGHT / DARK PULL CORD ---------------- */
 const cord = $("#cord");
 function setMode(m, e) {
@@ -329,6 +319,7 @@ function setMode(m, e) {
     document.documentElement.dataset.mode = m;
   }
   try { localStorage.setItem("ec-mode", m); } catch (err) {}
+  $("#cordTip").textContent = m === "light" ? "Pull for lights off" : "Pull for lights on";
 }
 cord.addEventListener("click", e => {
   cord.classList.add("pull");
@@ -338,6 +329,8 @@ cord.addEventListener("click", e => {
 let savedMode = "dark";
 try { savedMode = localStorage.getItem("ec-mode") || "dark"; } catch (err) {}
 setMode(savedMode);
+// show the hint once after the page loads
+setTimeout(() => { cord.classList.add("hint"); setTimeout(() => cord.classList.remove("hint"), 4500); }, 2200);
 
 /* ---------------- CIRCUIT LINES ---------------- */
 const mouse = { x: -999, y: -999 };
@@ -479,12 +472,6 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
 
 /* ---------------- AT A GLANCE ---------------- */
 function openGlance() {
-  const tiles = [
-    ["2", "Published research projects"],
-    ["5", "Hardware builds"],
-    ["4", "Programming projects"]
-  ].map((t, i) => `<div class="g-tile" style="--i:${i}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("");
-
   const skills = ["Circuit Design", "Arduino", "MATLAB", "SystemVerilog", "FPGA", "PLC Controls", "Sensors", "Feedback Control", "Op Amp Circuits", "Technical Writing"]
     .map(s => `<span>${s}</span>`).join("");
 
@@ -511,7 +498,6 @@ function openGlance() {
       <div class="g-main">
         <p class="eyebrow">At a Glance</p>
         <h2>The quick version</h2>
-        <div class="g-grid">${tiles}</div>
         <div class="g-sec"><h5>Experience</h5>
           <ul class="g-list">
             <li><span>Manufacturing Controls Engineering Co-op, General Motors</span><em>Summer 2026</em></li>
