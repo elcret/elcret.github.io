@@ -2,7 +2,7 @@
    EDIT THESE TO UPDATE YOUR INFO
    ========================================================= */
 const CONFIG = {
-  email: "YOUR.EMAIL@udmercy.edu",                       // <- put your email here
+  email: "cretel@udmercy.edu",
   linkedin: "https://www.linkedin.com/in/elizabethcret", // <- check this is your LinkedIn link
   resumePdf: "docs/Elizabeth-Cret-Resume.pdf"            // <- add your resume PDF with this name
 };
@@ -86,10 +86,10 @@ const PROJECTS = {
 };
 
 const CODE = [
-  { title: "Adventure Game", img: unsplash("photo-1473163928189-364b2c4e1135"), desc: "A text based adventure where the player's choices decide the story.", url: "https://github.com/elcret/Adventure-Game" },
-  { title: "Library Management System", img: unsplash("photo-1550399105-c4db5fb85c18"), desc: "A program for adding, finding, and checking out books.", url: "https://github.com/elcret/Library-Management-System" },
-  { title: "Password Strength Checker", img: unsplash("photo-1592744254966-58c65cfd2e69"), desc: "Rates a password and explains how to make it stronger.", url: "https://github.com/elcret/Password-Strength-Checker" },
-  { title: "Pig Game", img: unsplash("photo-1617527019968-052733f9cfe8"), desc: "The classic dice game where you decide when to roll and when to hold.", url: "https://github.com/elcret/Pig-Game" }
+  { title: "Adventure Game", img: unsplash("photo-1473163928189-364b2c4e1135"), desc: "A text based adventure game in C++ where the player's choices decide the story.", url: "https://github.com/elcret/Adventure-Game" },
+  { title: "Library Management System", img: unsplash("photo-1550399105-c4db5fb85c18"), desc: "A C++ program for adding, finding, and checking out books.", url: "https://github.com/elcret/Library-Management-System" },
+  { title: "Password Strength Checker", img: unsplash("photo-1592744254966-58c65cfd2e69"), desc: "A C++ tool that rates a password and shows how to make it stronger.", url: "https://github.com/elcret/Password-Strength-Checker" },
+  { title: "Pig Game", img: unsplash("photo-1617527019968-052733f9cfe8"), desc: "The classic dice game in C++, where you decide when to roll and when to hold.", url: "https://github.com/elcret/Pig-Game" }
 ];
 
 /* ---------------- HELPERS ---------------- */
@@ -110,21 +110,49 @@ $$(".split").forEach(el => {
 });
 
 /* ---------------- BUILD PROJECT CARDS ---------------- */
-const hw = $("#grid-hardware");
-["robot", "lidar", "lamp", "photobooth", "tuner"].forEach((key, i) => {
+/* project showcase: big photo on the left, details on the right, thumbnails below */
+const ORDER = ["robot", "lidar", "lamp", "photobooth", "tuner"];
+let showTimer = null;
+function renderShow(key) {
   const p = PROJECTS[key];
-  const ready = p.cover.length > 0;
-  const b = document.createElement(ready ? "button" : "div");
-  b.className = "pcard" + (ready ? "" : " empty");
-  if (ready) b.dataset.project = key;
-  b.style.setProperty("--i", i);
-  const img = ready
-    ? `<img src="${p.cover[0]}" alt="${p.title}" style="object-position:${p.focus || "center"}">`
-    : `<span class="ph"></span>`;
-  b.innerHTML = `<div class="pimg">${img}</div>
-    <div class="ptext"><span class="tag">${p.tag}</span><h3>${p.title}</h3>${ready ? `<span class="more">View Project <i>&rarr;</i></span>` : ""}</div>`;
-  hw.appendChild(b);
-});
+  const ready = p.photos.length > 0;
+  const media = $("#showMedia"), info = $("#showInfo");
+  clearInterval(showTimer);
+  media.innerHTML = ready
+    ? p.photos.map((s, i) => `<div class="m-slide ${i ? "" : "show"}"><div class="blur" style="background-image:url('${s}')"></div><img src="${s}" alt="${p.title} photo ${i + 1}"></div>`).join("")
+      + `<div class="show-dots">${p.photos.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>`
+    : `<div class="show-empty"><span class="ph"></span><p>Photos coming</p></div>`;
+  const vid = p.links.find(l => l.yt);
+  const n = ORDER.indexOf(key) + 1;
+  info.innerHTML = `
+    <span class="show-num">0${n} <em>/ 0${ORDER.length}</em></span>
+    <span class="tag">${p.tag}</span>
+    <h3>${p.title}</h3>
+    <p>${p.text[0]}</p>
+    <div class="show-skills">${p.skills.map(s => `<span>${s}</span>`).join("")}</div>
+    <div class="show-btns">
+      ${ready ? `<button class="btn btn-dark" data-project="${key}">View Full Project</button>` : ""}
+      ${vid ? `<button class="btn btn-line vid" data-yt="${vid.yt}">Watch the Video</button>` : ""}
+    </div>`;
+  info.classList.remove("in"); void info.offsetWidth; info.classList.add("in");
+  $$("#showThumbs button").forEach(b => b.classList.toggle("on", b.dataset.k === key));
+  if (ready && p.photos.length > 1) {
+    let i = 0;
+    const sl = $$(".m-slide", media), dots = $$(".show-dots i", media);
+    showTimer = setInterval(() => {
+      sl[i].classList.remove("show"); dots[i].classList.remove("on");
+      i = (i + 1) % sl.length;
+      sl[i].classList.add("show"); dots[i].classList.add("on");
+    }, 3800);
+  }
+}
+$("#showThumbs").innerHTML = ORDER.map(k => {
+  const p = PROJECTS[k];
+  const img = p.cover.length ? `<img src="${p.cover[0]}" alt="">` : `<span class="ph"></span>`;
+  return `<button data-k="${k}"><span class="tn">${img}</span><span class="tt">${p.title}</span></button>`;
+}).join("");
+$$("#showThumbs button").forEach(b => b.addEventListener("click", () => renderShow(b.dataset.k)));
+renderShow("robot");
 
 const cg = $("#grid-code");
 CODE.forEach((c, i) => {
@@ -196,7 +224,7 @@ const chipInk = $("#chipInk");
 function moveChipInk() { moveInk($("#chips .chip.on"), chipInk); }
 $$("#chips .chip").forEach(c => c.addEventListener("click", () => {
   $$("#chips .chip").forEach(x => x.classList.toggle("on", x === c));
-  $$(".grid").forEach(g => {
+  $$(".panel-set > div").forEach(g => {
     g.classList.remove("on"); void g.offsetWidth;
     g.classList.toggle("on", g.id === "grid-" + c.dataset.filter);
     $$(".pcard", g).forEach(card => { card.style.animation = "none"; void card.offsetWidth; card.style.animation = ""; });
@@ -209,6 +237,11 @@ $$("#aboutTabs button").forEach(b => b.addEventListener("click", () => {
   $$("#aboutTabs button").forEach(x => x.classList.toggle("on", x === b));
   $$(".ap").forEach(p => p.classList.toggle("on", p.id === b.dataset.a));
   if (b.dataset.a === "a2") { const k = $(".sk"); k.classList.remove("go"); void k.offsetWidth; k.classList.add("go"); }
+}));
+
+$$("#resumeTabs button").forEach(b => b.addEventListener("click", () => {
+  $$("#resumeTabs button").forEach(x => x.classList.toggle("on", x === b));
+  $$(".rp").forEach(p => p.classList.toggle("on", p.id === b.dataset.r));
 }));
 
 function runCounters() {
@@ -472,7 +505,7 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
 
 /* ---------------- AT A GLANCE ---------------- */
 function openGlance() {
-  const skills = ["Circuit Design", "Arduino", "MATLAB", "SystemVerilog", "FPGA", "PLC Controls", "Sensors", "Feedback Control", "Op Amp Circuits", "Technical Writing"]
+  const skills = ["PLC Programming", "Siemens SCL", "HMI Development", "C and C++", "ARM Assembly", "MATLAB", "Simulink", "SystemVerilog", "FPGA", "Arduino", "Fanuc Robots"]
     .map(s => `<span>${s}</span>`).join("");
 
   const projects = [
@@ -486,7 +519,7 @@ function openGlance() {
       <aside class="g-side">
         <div class="r-photo"><img src="img/me-0647.jpg" alt="Elizabeth Cret"></div>
         <h3>Elizabeth Cret</h3>
-        <p>Electrical Engineering<br>University of Detroit Mercy<br>Expected May 2028</p>
+        <p>Electrical Engineering<br>University of Detroit Mercy<br>Expected May 2028 &middot; GPA 3.8</p>
         <span class="g-badge">Open to internships</span>
         <div class="g-quick">
           <a href="${CONFIG.resumePdf}" target="_blank" rel="noopener">Resume</a>
@@ -500,8 +533,10 @@ function openGlance() {
         <h2>The quick version</h2>
         <div class="g-sec"><h5>Experience</h5>
           <ul class="g-list">
-            <li><span>Manufacturing Controls Engineering Co-op, General Motors</span><em>Summer 2026</em></li>
+            <li><span>Controls Engineering Co-op, General Motors</span><em>Summer 2026</em></li>
             <li><span>Teaching Assistant, Engineering Computing</span><em>Current</em></li>
+            <li><span>Ambassador, College of Engineering and Science</span><em>Current</em></li>
+            <li><span>Lab Assistant, about 400 hours</span><em>Summer 2025</em></li>
           </ul></div>
         <div class="g-sec"><h5>Featured Projects</h5><ul class="g-list">${projects}</ul></div>
         <div class="g-sec"><h5>Skills</h5><div class="g-tags">${skills}</div></div>

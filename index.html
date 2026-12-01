@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -76,8 +76,12 @@
     </div>
 
     <div class="panel-set">
-      <div class="grid hw on" id="grid-hardware">
-        <!-- filled by script.js -->
+      <div class="showcase on" id="grid-hardware">
+        <div class="sc-row">
+          <div class="show-media" id="showMedia"></div>
+          <div class="show-info" id="showInfo"></div>
+        </div>
+        <div class="show-thumbs" id="showThumbs"></div>
       </div>
 
       <div class="grid code" id="grid-code">
@@ -115,12 +119,12 @@
         </div>
         <div class="ap" id="a2">
           <p>I've built a robot that tracks colors on its own, a LiDAR distance gauge on an FPGA, a lamp that keeps its brightness steady, a photobooth, and a string instrument tuner. Each one had its own challenges, and not everything worked the first time, but figuring out why is usually where I learned the most.</p>
-          <p>Along the way I've worked with FPGAs and SystemVerilog, Arduino, sensors, op amp circuits, and feedback control. Two of my projects were presented at university research events, which taught me how to explain my work to people outside my field.</p>
+          <p>Along the way I've worked with FPGAs and SystemVerilog, C and C++, MATLAB and Simulink, Arduino, sensors, and op amp circuits. Two of my projects were presented at university research events, which taught me how to explain my work to people outside my field.</p>
           <p>Outside of school projects, I also worked a co-op in controls at an automotive plant, where I got to see how engineering works in the real world.</p>
           <div class="skills-strip">
             <h5>Tools and Skills</h5>
             <div class="sk">
-              <span style="--i:0">FPGA</span><span style="--i:1">SystemVerilog</span><span style="--i:2">Arduino</span><span style="--i:3">MATLAB</span><span style="--i:4">PLC Controls</span><span style="--i:5">Sensors</span><span style="--i:6">Op Amp Circuits</span><span style="--i:7">Feedback Control</span><span style="--i:8">Circuit Design</span><span style="--i:9">Technical Writing</span>
+              <span style="--i:0">PLC Programming</span><span style="--i:1">Siemens SCL</span><span style="--i:2">HMI Development</span><span style="--i:3">C and C++</span><span style="--i:4">ARM Assembly</span><span style="--i:5">MATLAB</span><span style="--i:6">Simulink</span><span style="--i:7">SystemVerilog</span><span style="--i:8">FPGA</span><span style="--i:9">Arduino</span><span style="--i:10">Fanuc Robots</span><span style="--i:11">Op Amp Circuits</span>
             </div>
           </div>
         </div>
@@ -153,33 +157,58 @@
     <aside class="r-card">
       <div class="r-photo"><img src="img/me-0647.jpg" alt="Headshot of Elizabeth Cret"></div>
       <h3>Elizabeth Cret</h3>
-      <p>Electrical Engineering<br>University of Detroit Mercy<br>Expected May 2028</p>
+      <p>Bachelor of Electrical Engineering<br>University of Detroit Mercy<br>Expected May 2028</p>
+      <div class="r-gpa"><b>3.8</b><span>GPA</span></div>
       <a class="btn btn-dark" id="resumeLink" href="docs/Elizabeth-Cret-Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
     </aside>
 
     <div class="r-body">
       <p class="eyebrow dark">Resume</p>
-      <h2>Experience</h2>
-      <ol class="timeline">
-        <li><span class="t-when">Summer 2026</span>
-          <h4>Manufacturing Controls Engineering Co-op</h4>
-          <p class="t-where">General Motors, Flint Engine Operations</p>
-          <p>Worked with the controls engineering team supporting automation on the production lines, including PLC programming and troubleshooting.</p></li>
-        <li><span class="t-when">Current</span>
-          <h4>Teaching Assistant, Engineering Computing</h4>
-          <p class="t-where">University of Detroit Mercy</p>
-          <p>Help first-year engineering students learn MATLAB and Arduino in ENGR 1023.</p></li>
-        <li><span class="t-when">Research</span>
-          <h4>Published Student Research</h4>
-          <p class="t-where">University of Detroit Mercy</p>
-          <p>Presented an autonomous color tracking robot and a LiDAR distance gauge at university research events.</p></li>
-      </ol>
+      <h2>Experience and Skills</h2>
+      <p class="r-obj">Electrical engineering student with hands on industrial automation and PLC programming experience, looking for an internship or entry level role in programming, automation, and hardware design.</p>
 
-      <div class="r-cols">
-        <div><h5>Leadership</h5>
-          <ul><li>Secretary, IEEE Eta Kappa Nu</li><li>Corresponding Secretary, Tau Beta Pi</li><li>Member, Society of Women Engineers</li></ul></div>
-        <div><h5>Honors</h5>
-          <ul><li>Clare Boothe Luce Scholar</li><li>Academic Award, College of Engineering and Science</li></ul></div>
+      <div class="about-tabs r-tabs" id="resumeTabs">
+        <button class="on" data-r="r1">Experience</button>
+        <button data-r="r2">Skills</button>
+        <button data-r="r3">Leadership</button>
+      </div>
+
+      <div class="r-panels">
+        <div class="rp on" id="r1">
+          <ol class="timeline">
+            <li><span class="t-when">May to Aug 2026</span>
+              <h4>Controls Engineering Co-op</h4>
+              <p class="t-where">General Motors, Flint Engine Operations</p>
+              <ul class="t-bul">
+                <li>Traced recurring production line faults to their root cause and fixed them in the PLC logic.</li>
+                <li>Built Siemens HMI screens with fault alerts for "silent stops" that slowed the line without anyone noticing.</li>
+                <li>Designed and programmed a color coded inventory tracker in Siemens SCL, linked to an HMI display.</li>
+              </ul></li>
+            <li><span class="t-when">Aug 2026 to Present</span>
+              <h4>Teaching Assistant, Engineering Computing</h4>
+              <p class="t-where">University of Detroit Mercy</p>
+              <p>Guide students through MATLAB and Arduino programming and help them troubleshoot their builds on real hardware.</p></li>
+            <li><span class="t-when">Summer 2025</span>
+              <h4>Lab Assistant, about 400 hours</h4>
+              <p class="t-where">University of Detroit Mercy</p>
+              <p>Worked with Arduino and Simulink on both software and analog hardware to build practical control solutions.</p></li>
+          </ol>
+        </div>
+        <div class="rp" id="r2">
+          <div class="r-skill"><h5>Programming</h5><div class="g-tags"><span>C (embedded)</span><span>C++</span><span>ARM Assembly</span><span>MATLAB</span><span>Siemens SCL</span><span>SystemVerilog</span></div></div>
+          <div class="r-skill"><h5>Controls and Automation</h5><div class="g-tags"><span>Allen Bradley PLCs</span><span>Siemens PLCs</span><span>HMI Development</span><span>Fanuc Robots</span><span>Control System Modeling</span></div></div>
+          <div class="r-skill"><h5>Tools</h5><div class="g-tags"><span>Code Composer Studio</span><span>TivaWare</span><span>Visual Studio</span><span>Simulink</span><span>Multisim</span><span>Arduino</span><span>FPGA</span></div></div>
+        </div>
+        <div class="rp" id="r3">
+          <ul class="r-list">
+            <li><b>Secretary</b>IEEE Eta Kappa Nu</li>
+            <li><b>Corresponding Secretary</b>Tau Beta Pi</li>
+            <li><b>Ambassador</b>College of Engineering and Science</li>
+            <li><b>Member</b>Society of Women Engineers</li>
+            <li><b>Scholar</b>Clare Boothe Luce Scholarship</li>
+            <li><b>Published Research</b>Autonomous Robot and LiDAR Distance Gauge</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -227,6 +256,6 @@
 <div class="cur-ring" aria-hidden="true"><span></span></div>
 <div class="cur-dot" aria-hidden="true"></div>
 
-<script src="script.js"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
