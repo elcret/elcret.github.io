@@ -21,9 +21,14 @@
     <a href="#about" data-go="about">About</a>
     <a href="#resume" data-go="resume">Resume</a>
     <a href="#contact" data-go="contact">Contact</a>
-    <a href="#reflection" data-go="reflection">Reflection</a>
     <span class="tab-ink" id="tabInk"></span>
   </nav>
+  <div class="tools">
+    <button class="glance-pill" data-glance><span class="pulse"></span>At a Glance</button>
+    <button class="cord" id="cord" aria-label="Switch between light and dark" title="Pull for light or dark">
+      <span class="cord-line"></span><span class="cord-knob"></span>
+    </button>
+  </div>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
 </header>
 
@@ -34,14 +39,15 @@
   <div class="hero">
     <div class="hero-bg" role="img" aria-label="Black and white panorama of the Detroit skyline"></div>
     <div class="hero-shade"></div>
+    <canvas class="circuit" aria-hidden="true"></canvas>
 
     <div class="hero-text">
       <p class="eyebrow reveal" style="--d:.1s">Electrical Engineering <span class="dot"></span> University of Detroit Mercy</p>
       <h1 class="split" data-text="Engineer in the Making"></h1>
-      <p class="lede reveal" style="--d:1.1s">I'm an electrical engineering student at the University of Detroit Mercy. Most of what I know I learned by building things, testing them, and figuring out how to make them work. Take a look around to see what I've been working on.</p>
+      <p class="lede reveal" style="--d:1.1s">Most of what I know I learned by building things, testing them, and figuring out how to make them work. Take a look around to see what I've been working on.</p>
       <div class="cta reveal" style="--d:1.3s">
         <a href="#projects" data-go="projects" class="btn btn-light">See My Work</a>
-        <a href="#contact" data-go="contact" class="btn btn-ghost">Get in Touch</a>
+        <button class="btn btn-ghost" data-glance>At a Glance</button>
       </div>
     </div>
 
@@ -50,22 +56,8 @@
       <span class="arch-line"></span>
     </div>
 
-    <div class="hero-featured reveal" style="--d:1.5s">
-      <p class="mini-label">Featured Work</p>
-      <div class="feat-row">
-        <button class="feat" data-project="robot"><img src="img/robot-1414.jpg" alt="Autonomous robot"><span>Color Tracking Robot</span></button>
-        <button class="feat" data-project="lidar"><img src="img/lidar-4766.jpg" alt="LiDAR gauge"><span>LiDAR Distance Gauge</span></button>
-        <button class="feat" data-project="lamp"><img src="img/lamp-1618.jpg" alt="Smart lamp"><span>Constant Brightness Lamp</span></button>
-      </div>
-    </div>
   </div>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Circuit Design</span><span>Arduino</span><span>MATLAB</span><span>SystemVerilog</span><span>FPGA</span><span>PLC Controls</span><span>Sensors</span><span>Feedback Control</span><span>Op Amp Circuits</span><span>Python</span><span>Technical Writing</span>
-      <span>Circuit Design</span><span>Arduino</span><span>MATLAB</span><span>SystemVerilog</span><span>FPGA</span><span>PLC Controls</span><span>Sensors</span><span>Feedback Control</span><span>Op Amp Circuits</span><span>Python</span><span>Technical Writing</span>
-    </div>
-  </div>
 </section>
 
 <!-- ============ PROJECTS ============ -->
@@ -179,6 +171,7 @@
 
 <!-- ============ CONTACT ============ -->
 <section class="view dark" id="contact">
+  <canvas class="circuit" aria-hidden="true"></canvas>
   <div class="wrap contact">
     <div class="c-left">
       <p class="eyebrow">Contact</p>
@@ -200,24 +193,6 @@
   </div>
 </section>
 
-<!-- ============ REFLECTION ============ -->
-<section class="view cream" id="reflection">
-  <div class="wrap memo-wrap">
-    <article class="memo">
-      <p class="eyebrow dark">Reflective Memo</p>
-      <dl class="memo-head">
-        <dt>To</dt><dd>Technical Writing Instructor</dd>
-        <dt>From</dt><dd>Elizabeth Cret</dd>
-        <dt>Date</dt><dd>December 2026</dd>
-        <dt>Subject</dt><dd>Reflection on My E-Portfolio</dd>
-      </dl>
-      <div class="memo-body">
-        <p class="placeholder">Paste your reflective memo here (500+ words).</p>
-      </div>
-    </article>
-  </div>
-</section>
-
 </main>
 
 <footer class="foot">
@@ -233,6 +208,9 @@
     <div id="modalContent"></div>
   </div>
 </div>
+
+<div class="cur-ring" aria-hidden="true"><span></span></div>
+<div class="cur-dot" aria-hidden="true"></div>
 
 <script src="script.js"></script>
 </body>
