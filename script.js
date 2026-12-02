@@ -4,7 +4,7 @@
 const CONFIG = {
   email: "cretel@udmercy.edu",
   linkedin: "https://www.linkedin.com/in/elizabethcret", // <- check this is your LinkedIn link
-  resumePdf: "docs/Elizabeth-Cret-Resume.pdf"            // <- add your resume PDF with this name
+  resumePdf: "Elizabeth-Cret-Resume.pdf"
 };
 
 const yt = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
