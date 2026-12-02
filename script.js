@@ -97,7 +97,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 /* ---------------- CONFIG INTO PAGE ---------------- */
-$("#emailLink").href = "mailto:" + CONFIG.email;
+$("#emailLink").href = "#"; $("#emailLink").setAttribute("data-copy-email", ""); $("#emailLink").title = "Click to copy";
 $("#emailLink").textContent = CONFIG.email;
 $("#linkedinLink").href = CONFIG.linkedin;
 $("#linkedinLink").textContent = CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/, "");
@@ -156,12 +156,13 @@ renderShow("robot");
 
 const cg = $("#grid-code");
 CODE.forEach((c, i) => {
-  const a = document.createElement("a");
+  const repo = c.url.split("/").pop();
+  const a = document.createElement("div");
   a.className = "pcard codecard";
-  a.href = c.url; a.target = "_blank"; a.rel = "noopener";
   a.style.setProperty("--i", i);
-  a.innerHTML = `<div class="pimg"><img src="${c.img}" alt="" loading="lazy"></div>
-    <div class="ptext"><h3>${c.title}</h3><p>${c.desc}</p><span class="more">View on GitHub <i>&rarr;</i></span></div>`;
+  a.innerHTML = `<button class="pimg" data-play-game="${repo}" aria-label="Play ${c.title}"><img src="${c.img}" alt="" loading="lazy"><span class="play-badge">&#9654; Play</span></button>
+    <div class="ptext"><h3>${c.title}</h3><p>${c.desc}</p>
+      <div class="code-btns"><button class="btn btn-dark" data-play-game="${repo}">Play in Browser</button><a class="code-link" href="${c.url}" target="_blank" rel="noopener">View Code &rarr;</a></div></div>`;
   cg.appendChild(a);
 });
 
@@ -480,7 +481,7 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
   document.addEventListener("pointerover", e => {
     const lab = e.target.closest("[data-project]") ? "View"
       : e.target.closest(".vid, [data-play]") ? "Play"
-      : e.target.closest(".codecard") ? "Code" : "";
+      : e.target.closest("[data-play-game]") ? "Play" : "";
     const hov = e.target.closest("a, button, .pcard, label");
     ring.classList.toggle("label", !!lab);
     ring.classList.toggle("hover", !lab && !!hov);
@@ -505,57 +506,102 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
 
 /* ---------------- AT A GLANCE ---------------- */
 function openGlance() {
-  const skills = ["PLC Programming", "Siemens SCL", "HMI Development", "C and C++", "ARM Assembly", "MATLAB", "Simulink", "SystemVerilog", "FPGA", "Arduino", "Fanuc Robots"]
-    .map(s => `<span>${s}</span>`).join("");
-
-  const projects = [
-    ["robot", "Autonomous Color Tracking Robot", "Published"],
-    ["lidar", "LiDAR Distance Gauge", "Published"],
-    ["lamp", "Constant Brightness Lamp", "Embedded"]
-  ].map(p => `<li><button data-project="${p[0]}">${p[1]}</button><em>${p[2]}</em></li>`).join("");
-
   openModal(`
-    <div class="g-wrap">
-      <aside class="g-side">
-        <div class="r-photo"><img src="img/me-0647.jpg" alt="Elizabeth Cret"></div>
-        <h3>Elizabeth Cret</h3>
-        <p>Electrical Engineering<br>University of Detroit Mercy<br>Expected May 2028 &middot; GPA 3.8</p>
-        <span class="g-badge">Open to internships</span>
-        <div class="g-quick">
+    <div class="gl">
+      <header class="gl-top">
+        <div class="gl-me">
+          <div class="r-photo"><img src="img/me-0647.jpg" alt="Elizabeth Cret"></div>
+          <div>
+            <p class="eyebrow">At a Glance</p>
+            <h3>Elizabeth Cret</h3>
+            <p class="gl-sub">Electrical Engineering, University of Detroit Mercy &middot; Expected May 2028</p>
+          </div>
+        </div>
+        <div class="gl-btns">
           <a href="${CONFIG.resumePdf}" target="_blank" rel="noopener">Resume</a>
-          <a href="mailto:${CONFIG.email}">Email Me</a>
+          <a href="#contact" data-message>Send a Message</a>
+          <a href="#" data-copy-email>Copy Email</a>
           <a href="${CONFIG.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/elcret" target="_blank" rel="noopener">GitHub</a>
         </div>
-      </aside>
-      <div class="g-main">
-        <p class="eyebrow">At a Glance</p>
-        <h2>The quick version</h2>
-        <div class="g-sec"><h5>Experience</h5>
-          <ul class="g-list">
-            <li><span>Controls Engineering Co-op, General Motors</span><em>Summer 2026</em></li>
-            <li><span>Teaching Assistant, Engineering Computing</span><em>Current</em></li>
-            <li><span>Ambassador, College of Engineering and Science</span><em>Current</em></li>
-            <li><span>Lab Assistant, about 400 hours</span><em>Summer 2025</em></li>
-          </ul></div>
-        <div class="g-sec"><h5>Featured Projects</h5><ul class="g-list">${projects}</ul></div>
-        <div class="g-sec"><h5>Skills</h5><div class="g-tags">${skills}</div></div>
-        <div class="g-sec"><h5>Involvement</h5><div class="g-tags">
-          <span>IEEE Eta Kappa Nu, Secretary</span><span>Tau Beta Pi, Corresponding Secretary</span><span>Society of Women Engineers</span><span>Clare Boothe Luce Scholar</span>
-        </div></div>
+      </header>
+
+      <div class="gl-hl">
+        <div style="--i:0"><small>Academics</small><b>3.8 GPA</b><span>Electrical Engineering</span></div>
+        <div style="--i:1"><small>Experience</small><b>GM Co-op</b><span>Controls Engineering, Summer 2026</span></div>
+        <div style="--i:2"><small>Research</small><b>Published</b><span>Robot and LiDAR projects</span></div>
+        <div style="--i:3"><small>Leadership</small><b>Officer</b><span>Eta Kappa Nu and Tau Beta Pi</span></div>
+      </div>
+
+      <div class="gl-cols">
+        <div>
+          <h5>Experience</h5>
+          <ul class="gl-tl">
+            <li><b>Controls Engineering Co-op</b><span>General Motors &middot; Summer 2026</span></li>
+            <li><b>Teaching Assistant, Engineering Computing</b><span>University of Detroit Mercy &middot; Since 2026</span></li>
+            <li><b>Ambassador, College of Engineering and Science</b><span>University of Detroit Mercy &middot; Since 2025</span></li>
+            <li><b>Lab Assistant</b><span>University of Detroit Mercy &middot; Summer 2025</span></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Top Skills</h5>
+          <ul class="gl-sk">
+            <li>PLC Programming</li><li>Siemens SCL</li><li>HMI Development</li><li>C and C++</li>
+            <li>MATLAB and Simulink</li><li>FPGA and SystemVerilog</li><li>Arduino</li><li>Fanuc Robots</li>
+          </ul>
+        </div>
       </div>
     </div>`, "glance");
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-glance]")) openGlance(); });
 
-/* ---------------- CONTACT FORM (opens email app) ---------------- */
-$("#contactForm").addEventListener("submit", e => {
+/* ---------------- CONTACT FORM (sends right from the page) ---------------- */
+// Uses FormSubmit (free). The very first message sends an "Activate" email to CONFIG.email.
+// Click Activate once and every message after that lands in your inbox.
+$("#contactForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const f = e.target;
-  const subject = encodeURIComponent("Portfolio message from " + f.name.value);
-  const body = encodeURIComponent(f.message.value + "\n\n" + f.name.value + "\n" + f.email.value);
-  window.location.href = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
-  $("#formNote").textContent = "Opening your email app to send the message.";
+  const f = e.target, note = $("#formNote"), btn = $("button[type=submit]", f);
+  if (f._honey.value) return;
+  btn.disabled = true; btn.textContent = "Sending...";
+  note.className = "form-note"; note.textContent = "";
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/" + CONFIG.email, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: f.name.value, email: f.email.value, message: f.message.value,
+        _subject: "Portfolio message from " + f.name.value, _template: "table"
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || String(data.success) !== "true") throw new Error();
+    f.reset();
+    note.classList.add("ok");
+    note.textContent = "Thanks! Your message was sent. I'll get back to you soon.";
+  } catch (err) {
+    note.classList.add("bad");
+    note.textContent = "Something went wrong. Please email me directly at " + CONFIG.email + ".";
+  }
+  btn.disabled = false; btn.textContent = "Send Message";
+});
+
+/* ---------------- COPY EMAIL (no email app needed) ---------------- */
+function toast(msg) {
+  const t = document.createElement("div");
+  t.className = "toast"; t.textContent = msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(() => t.classList.add("in"));
+  setTimeout(() => { t.classList.remove("in"); setTimeout(() => t.remove(), 400); }, 2200);
+}
+async function copyEmail() {
+  try { await navigator.clipboard.writeText(CONFIG.email); toast("Email copied: " + CONFIG.email); }
+  catch (err) { toast(CONFIG.email); }
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-copy-email]");
+  if (c) { e.preventDefault(); copyEmail(); }
+  const m = e.target.closest("[data-message]");
+  if (m) { e.preventDefault(); closeModal(); go("contact"); setTimeout(() => $("#contactForm input[name=name]").focus(), 700); }
 });
 
 /* ---------------- START ---------------- */
