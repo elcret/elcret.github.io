@@ -2,7 +2,8 @@
    EDIT THESE TO UPDATE YOUR INFO
    ========================================================= */
 const CONFIG = {
-  email: "cretel@udmercy.edu",
+  email: "cretel@udmercy.edu",          // shown on the site
+  formEmail: "elizabethcret@gmail.com",  // where contact form messages go
   linkedin: "https://www.linkedin.com/in/elizabethcret", // <- check this is your LinkedIn link
   resumePdf: "Elizabeth-Cret-Resume.pdf"
 };
@@ -353,11 +354,10 @@ function setMode(m, e) {
     document.documentElement.dataset.mode = m;
   }
   try { localStorage.setItem("ec-mode", m); } catch (err) {}
-  $("#cordTip").textContent = m === "light" ? "Pull for lights off" : "Pull for lights on";
+  $("#cordTip").textContent = m === "light" ? "Open the switch for dark mode" : "Close the switch for light mode";
 }
 cord.addEventListener("click", e => {
-  cord.classList.add("pull");
-  setTimeout(() => cord.classList.remove("pull"), 250);
+
   setMode(document.documentElement.dataset.mode === "light" ? "dark" : "light", e);
 });
 let savedMode = "dark";
@@ -547,7 +547,7 @@ function openGlance() {
           <h5>Top Skills</h5>
           <ul class="gl-sk">
             <li>PLC Programming</li><li>Siemens SCL</li><li>HMI Development</li><li>C and C++</li>
-            <li>MATLAB and Simulink</li><li>FPGA and SystemVerilog</li><li>Arduino</li><li>Fanuc Robots</li>
+            <li>MATLAB and Simulink</li><li>FPGA and SystemVerilog</li><li>Arduino</li><li>Allen Bradley PLCs</li>
           </ul>
         </div>
       </div>
@@ -564,24 +564,32 @@ $("#contactForm").addEventListener("submit", async e => {
   if (f._honey.value) return;
   btn.disabled = true; btn.textContent = "Sending...";
   note.className = "form-note"; note.textContent = "";
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);       // give up after 12 seconds
   try {
-    const res = await fetch("https://formsubmit.co/ajax/" + CONFIG.email, {
+    const res = await fetch("https://formsubmit.co/ajax/" + CONFIG.formEmail, {
       method: "POST",
+      signal: ctrl.signal,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
         name: f.name.value, email: f.email.value, message: f.message.value,
         _subject: "Portfolio message from " + f.name.value, _template: "table"
       })
     });
-    const data = await res.json();
-    if (!res.ok || String(data.success) !== "true") throw new Error();
-    f.reset();
-    note.classList.add("ok");
-    note.textContent = "Thanks! Your message was sent. I'll get back to you soon.";
+    const data = await res.json().catch(() => ({}));
+    if (String(data.success) === "true") {
+      f.reset();
+      note.classList.add("ok");
+      note.textContent = "Thanks! Your message was sent. I'll get back to you soon.";
+    } else if (/activat/i.test(data.message || "")) {
+      note.classList.add("ok");
+      note.textContent = "Almost there. The form needs to be activated once. Check " + CONFIG.formEmail + " for the Activate Form email.";
+    } else throw new Error(data.message || "failed");
   } catch (err) {
     note.classList.add("bad");
-    note.textContent = "Something went wrong. Please email me directly at " + CONFIG.email + ".";
+    note.innerHTML = 'The message didn\'t go through. You can email me at <a href="#" data-copy-email>' + CONFIG.email + '</a> (click to copy).';
   }
+  clearTimeout(timer);
   btn.disabled = false; btn.textContent = "Send Message";
 });
 

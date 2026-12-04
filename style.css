@@ -605,3 +605,43 @@ body,.view,.nav,.card,.r-card,.modal-box{transition:background-color .8s ease,co
 .term-in span{color:var(--gold)}
 .term-in input{flex:1;background:transparent;border:0;outline:none;color:#F5EFE4;font:inherit;font-size:15px;cursor:text}
 .term-in button{font-family:var(--sans);font-size:10.5px;letter-spacing:2px;text-transform:uppercase;background:var(--gold);color:#141414;padding:7px 14px}
+
+/* ---------- COURSEWORK ---------- */
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.course{padding:16px 18px;border:1px solid var(--line);border-top:2px solid var(--gold);background:rgba(var(--ink-rgb),.02);opacity:0;transform:translateY(10px);transition:transform .35s var(--ease),box-shadow .35s,background .35s}
+.rp.on .course{animation:rise .55s var(--ease) forwards;animation-delay:calc(var(--i)*.06s)}
+.course b{display:block;font-family:var(--serif);font-weight:400;font-size:18px;margin-bottom:6px}
+.course span{display:block;font-size:13px;line-height:1.5;color:var(--muted)}
+.course:hover{background:rgba(var(--gold-rgb),.1);box-shadow:0 10px 24px rgba(0,0,0,.08);transform:translateY(-3px)}
+@media (max-width:760px){.courses{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.courses{grid-template-columns:1fr}}
+
+/* ---------- CIRCUIT SWITCH (light / dark) ---------- */
+.cord{display:none}
+.sw{position:relative;width:74px;height:32px;margin-left:4px;color:inherit}
+.sw svg{width:100%;height:100%;overflow:visible}
+.sw .wire,.sw .batt line,.sw .led line,.sw .blade,.sw .led-body{stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sw .wire,.sw .batt line{opacity:.55}
+.sw .node{fill:currentColor;opacity:.8}
+.sw .blade{stroke:var(--gold);stroke-width:2;transform-origin:36px 9px;transform:rotate(-32deg);transition:transform .45s cubic-bezier(.5,1.8,.5,1)}
+.sw:hover .blade{transform:rotate(-24deg)}
+.sw .led-body{fill:transparent;transition:fill .4s,filter .4s}
+.sw .rays line{stroke:var(--gold);opacity:0;transition:opacity .4s}
+.sw .spark{fill:var(--gold);opacity:0;transition:opacity .3s}
+[data-mode="light"] .sw .blade{transform:rotate(0)}
+[data-mode="light"] .sw .led-body{fill:var(--gold);stroke:var(--gold);filter:drop-shadow(0 0 4px rgba(var(--gold-rgb),.9))}
+[data-mode="light"] .sw .rays line{opacity:1}
+[data-mode="light"] .sw .spark{opacity:1}
+.sw .cord-tip{right:-4px;top:42px}
+.sw:hover .cord-tip,.sw.hint .cord-tip{opacity:1;transform:none}
+.sw.hint .blade{animation:wiggle 1.2s ease-in-out 2}
+@keyframes wiggle{50%{transform:rotate(-18deg)}}
+.sw{width:96px;height:42px}.sw .cord-tip{top:50px}
+/* stop the browser's autofill from turning fields light blue */
+.c-form input:-webkit-autofill,.c-form input:-webkit-autofill:hover,.c-form input:-webkit-autofill:focus,.c-form textarea:-webkit-autofill{-webkit-text-fill-color:var(--cream);-webkit-box-shadow:0 0 0 1000px rgb(var(--ink-rgb)) inset;caret-color:var(--cream);transition:background-color 9999s}
+.form-note a{color:inherit;text-decoration:underline}
+/* keep the About tabs on one line */
+#aboutTabs{flex-wrap:nowrap;gap:22px;white-space:nowrap}
+#aboutTabs button{font-size:11.5px;letter-spacing:1.6px}
+@media (max-width:560px){#aboutTabs{flex-wrap:wrap;gap:14px 18px}}
+.vids{align-items:start}.vid{display:flex;flex-direction:column;text-align:left}
