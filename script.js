@@ -37,7 +37,7 @@ const PROJECTS = {
     photos: ["img/lidar-4766.jpg","img/lidar-6609.jpg","img/lidar-4487.jpg","img/lidar-4480.jpg"],
     text: [
       "A real time distance gauge built entirely in hardware on an FPGA using SystemVerilog, with no microprocessor. A LiDAR sensor measures how far away an object is, and a stepper motor moves a dashboard style needle to show the distance.",
-      "I designed the full system, from sensing to signal processing to motor control. This project was presented at the 13th Annual Engineering and Science Research Symposium at the University of Detroit Mercy."
+      "We designed the full system, from sensing to signal processing to motor control. Our project was presented at the 13th Annual Engineering and Science Research Symposium at the University of Detroit Mercy."
     ],
     skills: ["FPGA", "SystemVerilog", "LiDAR", "Stepper Motor", "Digital Logic"],
     links: [
@@ -54,10 +54,11 @@ const PROJECTS = {
     photos: ["img/lamp-1620.jpg","img/lamp-1618.jpg","img/lamp-1615.jpg"],
     text: [
       "A smart lamp that senses the light in the room and automatically adjusts its own output to keep the brightness constant.",
-      "I used a light sensor and a feedback control loop so the lamp responds smoothly as the room gets brighter or darker."
+      "A light sensor inside a 3D printed box measures the brightness, a controller built in Simulink and running on an Arduino compares it to a setpoint, and a MOSFET adjusts a 12 V LED strip with PWM. When outside light comes in, the lamp dims itself and gets back to the target in about 2 seconds."
     ],
-    skills: ["Arduino", "Light Sensor", "Feedback Control"],
+    skills: ["Arduino", "Simulink", "PID Controller", "MOSFET", "PWM", "Light Sensor", "Feedback Control"],
     links: [
+      { label: "Project Report", href: "docs/lamp-report.pdf" },
       { label: "Watch the Video", yt: "iTQbIz9Qekk" }
     ]
   },
@@ -180,46 +181,58 @@ function moveInk(el, inkEl) {
   inkEl.style.width = el.offsetWidth + "px";
 }
 
+/* One long scrolling page. The tabs jump to each section, and the
+   tab for the section you're looking at stays underlined. */
 function go(id, push = true) {
-  if (!document.getElementById(id)) id = "home";
-  views.forEach(v => {
-    const on = v.id === id;
-    if (on && !v.classList.contains("on")) {
-      // restart entry animations
-      v.classList.remove("on"); void v.offsetWidth;
-      v.scrollTop = 0;
-    }
-    v.classList.toggle("on", on);
-  });
+  const el = document.getElementById(id) || document.getElementById("home");
+  $("#tabs").classList.remove("open");
+  el.classList.add("on");
+  window.scrollTo({ top: id === "home" ? 0 : el.offsetTop, behavior: "smooth" });
+  if (push) history.replaceState(null, "", "#" + el.id);
+}
+
+let currentTab = "";
+function setActive(id) {
+  if (id === currentTab) return;
+  currentTab = id;
   tabLinks.forEach(a => a.classList.toggle("on", a.dataset.go === id));
   moveInk($(`#tabs a[data-go="${id}"]`), ink);
-  const cream = $("#" + id).classList.contains("cream");
-  nav.classList.toggle("light", cream);
-  nav.classList.toggle("solid", !cream && id !== "home");
-  footer.classList.toggle("on-cream", cream);
-  footer.classList.toggle("hide", id === "home");
-  $("#tabs").classList.remove("open");
-  if (push) history.replaceState(null, "", "#" + id);
-  setTimeout(() => (window.circuitBuilders || []).forEach(b => b()), 50);
+  if (id === "about") runCounters();
   requestAnimationFrame(() => moveChipInk());
 }
+
+function onScroll() {
+  const navH = nav.offsetHeight, mid = innerHeight * 0.45;
+  let top = views[0], active = views[0];
+  views.forEach(v => {
+    const r = v.getBoundingClientRect();
+    if (r.top <= navH && r.bottom > navH) top = v;
+    if (r.top <= mid && r.bottom > mid) active = v;
+  });
+  const cream = top.classList.contains("cream");
+  nav.classList.toggle("light", cream);
+  nav.classList.toggle("solid", !cream && !(top.id === "home" && scrollY < 40));
+  footer.classList.add("hide");
+  setActive(active.id);
+}
+let ticking = false;
+window.addEventListener("scroll", () => {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => { onScroll(); ticking = false; });
+}, { passive: true });
+
+// play each section's entrance animation the first time it scrolls into view
+const seen = new IntersectionObserver(entries => entries.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add("on"); seen.unobserve(en.target); }
+}), { threshold: 0.18 });
+views.forEach(v => seen.observe(v));
 
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-go]");
   if (g) { e.preventDefault(); go(g.dataset.go); }
 });
-window.addEventListener("hashchange", () => go(location.hash.slice(1), false));
-window.addEventListener("resize", () => { moveInk($("#tabs a.on"), ink); moveChipInk(); });
+window.addEventListener("resize", () => { moveInk($("#tabs a.on"), ink); moveChipInk(); onScroll(); (window.circuitBuilders || []).forEach(b => b()); });
 $("#menuBtn").addEventListener("click", () => $("#tabs").classList.toggle("open"));
-
-// keyboard: left / right arrows move between tabs
-document.addEventListener("keydown", e => {
-  if ($("#modal").classList.contains("open") || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  const ids = tabLinks.map(a => a.dataset.go);
-  const cur = ids.indexOf((location.hash || "#home").slice(1));
-  if (e.key === "ArrowRight" && cur < ids.length - 1) go(ids[cur + 1]);
-  if (e.key === "ArrowLeft" && cur > 0) go(ids[cur - 1]);
-});
 
 /* ---------------- PROJECT FILTER CHIPS ---------------- */
 const chipInk = $("#chipInk");
@@ -238,7 +251,7 @@ $$("#chips .chip").forEach(c => c.addEventListener("click", () => {
 $$("#aboutTabs button").forEach(b => b.addEventListener("click", () => {
   $$("#aboutTabs button").forEach(x => x.classList.toggle("on", x === b));
   $$(".ap").forEach(p => p.classList.toggle("on", p.id === b.dataset.a));
-  if (b.dataset.a === "a2") { const k = $(".sk"); k.classList.remove("go"); void k.offsetWidth; k.classList.add("go"); }
+  if (b.dataset.a === "a5") { const k = $(".sk"); k.classList.remove("go"); void k.offsetWidth; k.classList.add("go"); }
 }));
 
 $$("#resumeTabs button").forEach(b => b.addEventListener("click", () => {
@@ -613,4 +626,7 @@ document.addEventListener("click", e => {
 });
 
 /* ---------------- START ---------------- */
-go((location.hash || "#home").slice(1), false);
+onScroll();
+if (location.hash.length > 1 && document.getElementById(location.hash.slice(1))) {
+  setTimeout(() => go(location.hash.slice(1), false), 60);
+}
