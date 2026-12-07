@@ -58,7 +58,7 @@ const PROJECTS = {
     ],
     skills: ["Arduino", "Simulink", "PID Controller", "MOSFET", "PWM", "Light Sensor", "Feedback Control"],
     links: [
-      { label: "Project Report", href: "docs/lamp-report.pdf" },
+      { label: "Project Report", href: "lamp-report.pdf" },
       { label: "Watch the Video", yt: "iTQbIz9Qekk" }
     ]
   },
