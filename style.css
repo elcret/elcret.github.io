@@ -664,3 +664,11 @@ body{overflow-x:hidden;overflow-y:auto}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* give the headline letters room so the bottom of g isn't cut off */
 .split .w{padding-bottom:.18em;margin-bottom:-.18em;padding-right:.04em}
+/* coursework project links */
+.course{display:flex;flex-direction:column}
+.c-proj{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:12px}
+.c-proj a{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);text-decoration:none;font-weight:700}
+.c-proj a i{font-style:normal;display:inline-block;transition:transform .3s var(--ease)}
+.c-proj a:hover{color:var(--ink)}
+.c-proj a:hover i{transform:translateX(5px)}
+.course .c-proj{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.course .c-proj a{display:inline-block}

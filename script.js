@@ -247,6 +247,17 @@ $$("#chips .chip").forEach(c => c.addEventListener("click", () => {
   moveChipInk();
 }));
 
+/* ---------------- COURSEWORK -> PROJECT LINKS ---------------- */
+document.addEventListener("click", e => {
+  const p = e.target.closest("[data-show]"), c = e.target.closest("[data-show-code]");
+  if (!p && !c) return;
+  e.preventDefault();
+  const chip = $(`#chips .chip[data-filter="${p ? "hardware" : "code"}"]`);
+  if (!chip.classList.contains("on")) chip.click();
+  if (p) renderShow(p.dataset.show);
+  go("projects");
+});
+
 /* ---------------- ABOUT TABS ---------------- */
 $$("#aboutTabs button").forEach(b => b.addEventListener("click", () => {
   $$("#aboutTabs button").forEach(x => x.classList.toggle("on", x === b));
