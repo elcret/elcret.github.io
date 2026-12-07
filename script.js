@@ -4,6 +4,7 @@
 const CONFIG = {
   email: "cretel@udmercy.edu",          // shown on the site
   formEmail: "elizabethcret@gmail.com",  // where contact form messages go
+  formKey: "efd41b84-6705-405c-bb4f-f9a50a0e9b2e", // Web3Forms access key (public)
   linkedin: "https://www.linkedin.com/in/elizabethcret", // <- check this is your LinkedIn link
   resumePdf: "Elizabeth-Cret-Resume.pdf"
 };
@@ -580,8 +581,6 @@ function openGlance() {
 document.addEventListener("click", e => { if (e.target.closest("[data-glance]")) openGlance(); });
 
 /* ---------------- CONTACT FORM (sends right from the page) ---------------- */
-// Uses FormSubmit (free). The very first message sends an "Activate" email to CONFIG.email.
-// Click Activate once and every message after that lands in your inbox.
 $("#contactForm").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target, note = $("#formNote"), btn = $("button[type=submit]", f);
@@ -589,25 +588,26 @@ $("#contactForm").addEventListener("submit", async e => {
   btn.disabled = true; btn.textContent = "Sending...";
   note.className = "form-note"; note.textContent = "";
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 12000);       // give up after 12 seconds
+  const timer = setTimeout(() => ctrl.abort(), 15000);       // give up after 15 seconds
   try {
-    const res = await fetch("https://formsubmit.co/ajax/" + CONFIG.formEmail, {
+    // Web3Forms (free). Messages go to elizabethcret@gmail.com.
+    const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       signal: ctrl.signal,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
+        access_key: CONFIG.formKey,
+        subject: "Portfolio message from " + f.name.value,
+        from_name: "Elizabeth Cret Portfolio",
         name: f.name.value, email: f.email.value, message: f.message.value,
-        _subject: "Portfolio message from " + f.name.value, _template: "table"
+        botcheck: f._honey.value
       })
     });
     const data = await res.json().catch(() => ({}));
-    if (String(data.success) === "true") {
+    if (data.success === true || data.success === "true") {
       f.reset();
       note.classList.add("ok");
       note.textContent = "Thanks! Your message was sent. I'll get back to you soon.";
-    } else if (/activat/i.test(data.message || "")) {
-      note.classList.add("ok");
-      note.textContent = "Almost there. The form needs to be activated once. Check " + CONFIG.formEmail + " for the Activate Form email.";
     } else throw new Error(data.message || "failed");
   } catch (err) {
     note.classList.add("bad");
