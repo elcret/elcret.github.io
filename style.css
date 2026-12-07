@@ -673,3 +673,5 @@ body{overflow-x:hidden;overflow-y:auto}
 .c-proj a:hover i{transform:translateX(5px)}
 .course .c-proj{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.course .c-proj a{display:inline-block}
 .r-sch{font-size:12px!important;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);opacity:1!important;margin:-10px 0 18px!important}
+.hero-text .eyebrow{font-size:clamp(13px,1.15vw,16px);letter-spacing:3.5px;margin-bottom:18px}.hero-text .eyebrow .dot{width:5px;height:5px}
+.hero-text .eyebrow{white-space:nowrap;flex-wrap:nowrap;letter-spacing:3px;font-size:clamp(12px,1.1vw,15px)}.hero-text{max-width:none}.hero-text .lede{max-width:560px}@media (max-width:560px){.hero-text .eyebrow{white-space:normal;flex-wrap:wrap}}
