@@ -672,3 +672,4 @@ body{overflow-x:hidden;overflow-y:auto}
 .c-proj a:hover{color:var(--ink)}
 .c-proj a:hover i{transform:translateX(5px)}
 .course .c-proj{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.course .c-proj a{display:inline-block}
+.r-sch{font-size:12px!important;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);opacity:1!important;margin:-10px 0 18px!important}

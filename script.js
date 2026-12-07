@@ -570,8 +570,8 @@ function openGlance() {
         <div>
           <h5>Top Skills</h5>
           <ul class="gl-sk">
-            <li>PLC Programming</li><li>Siemens SCL</li><li>HMI Development</li><li>C and C++</li>
-            <li>MATLAB and Simulink</li><li>FPGA and SystemVerilog</li><li>Arduino</li><li>Allen Bradley PLCs</li>
+            <li>Siemens and Allen Bradley PLCs</li><li>Siemens TIA Portal</li><li>Rockwell Studio 5000</li><li>HMI Development</li>
+            <li>Siemens SCL</li><li>C and C++</li><li>MATLAB and Simulink</li><li>FPGA and SystemVerilog</li>
           </ul>
         </div>
       </div>
