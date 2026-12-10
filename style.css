@@ -675,3 +675,17 @@ body{overflow-x:hidden;overflow-y:auto}
 .r-sch{font-size:12px!important;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);opacity:1!important;margin:-10px 0 18px!important}
 .hero-text .eyebrow{font-size:clamp(13px,1.15vw,16px);letter-spacing:3.5px;margin-bottom:18px}.hero-text .eyebrow .dot{width:5px;height:5px}
 .hero-text .eyebrow{white-space:nowrap;flex-wrap:nowrap;letter-spacing:3px;font-size:clamp(12px,1.1vw,15px)}.hero-text{max-width:none}.hero-text .lede{max-width:560px}@media (max-width:560px){.hero-text .eyebrow{white-space:normal;flex-wrap:wrap}}
+.lead-photo{margin:0 0 18px}
+.lead-photo img{width:100%;max-height:230px;object-fit:cover;object-position:center 30%;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.lead-photo figcaption{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--muted);margin-top:8px}
+/* ---------- FIRST PLACE BADGE ---------- */
+.award{display:inline-flex;align-items:center;gap:9px;margin-bottom:14px;padding:7px 14px 7px 8px;border-radius:999px;background:linear-gradient(135deg,#d9b56f,#b08d57 55%,#8f6e3e);color:#1a1405;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;box-shadow:0 6px 18px rgba(176,141,87,.35);position:relative;overflow:hidden}
+.award i{width:20px;height:20px;border-radius:50%;background:#1a1405;position:relative;flex:none}
+.award i::before{content:"1";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e2c27f;font-family:var(--serif);font-style:italic;font-size:13px;font-weight:400;letter-spacing:0}
+.award::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.tn{position:relative}
+.tn-award{position:absolute;top:6px;right:6px;font-size:9px;letter-spacing:1px;text-transform:uppercase;background:linear-gradient(135deg,#d9b56f,#b08d57);color:#1a1405;padding:3px 6px;border-radius:999px;font-weight:700}
+.award-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.award{width:fit-content;margin-bottom:0;white-space:nowrap}
+.award-for{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--muted)}

@@ -33,9 +33,10 @@ const PROJECTS = {
   },
   lidar: {
     tag: "Published Research",
+    badge: "First Place", badgeFor: "Social Media of Research Experience Award",
     title: "LiDAR Distance Gauge",
     cover: ["img/lidar-4766.jpg"], focus: "center 55%",
-    photos: ["img/lidar-4766.jpg","img/lidar-6609.jpg","img/lidar-4487.jpg","img/lidar-4480.jpg"],
+    photos: ["img/lidar-4766.jpg","img/lidar-award-2.jpg","img/lidar-6609.jpg","img/lidar-award-1.jpg","img/lidar-award-3.jpg","img/lidar-4487.jpg","img/lidar-4480.jpg"],
     text: [
       "A real time distance gauge built entirely in hardware on an FPGA using SystemVerilog, with no microprocessor. A LiDAR sensor measures how far away an object is, and a stepper motor moves a dashboard style needle to show the distance.",
       "We designed the full system, from sensing to signal processing to motor control. Our project was presented at the 13th Annual Engineering and Science Research Symposium at the University of Detroit Mercy."
@@ -129,6 +130,7 @@ function renderShow(key) {
   const n = ORDER.indexOf(key) + 1;
   info.innerHTML = `
     <span class="show-num">0${n} <em>/ 0${ORDER.length}</em></span>
+    ${p.badge ? `<div class="award-row"><span class="award"><i></i>${p.badge}</span><span class="award-for">${p.badgeFor}</span></div>` : ""}
     <span class="tag">${p.tag}</span>
     <h3>${p.title}</h3>
     <p>${p.text[0]}</p>
@@ -152,7 +154,7 @@ function renderShow(key) {
 $("#showThumbs").innerHTML = ORDER.map(k => {
   const p = PROJECTS[k];
   const img = p.cover.length ? `<img src="${p.cover[0]}" alt="">` : `<span class="ph"></span>`;
-  return `<button data-k="${k}"><span class="tn">${img}</span><span class="tt">${p.title}</span></button>`;
+  return `<button data-k="${k}"><span class="tn">${img}${p.badge ? '<b class="tn-award">1st</b>' : ""}</span><span class="tt">${p.title}</span></button>`;
 }).join("");
 $$("#showThumbs button").forEach(b => b.addEventListener("click", () => renderShow(b.dataset.k)));
 renderShow("robot");
@@ -322,6 +324,7 @@ function openProject(key) {
       <div class="m-video"></div>
     </div>
     <div class="m-info">
+      ${p.badge ? `<div class="award-row"><span class="award"><i></i>${p.badge}</span><span class="award-for">${p.badgeFor}</span></div>` : ""}
       <span class="tag">${p.tag}</span>
       <h3>${p.title}</h3>
       ${p.text.map(t => `<p>${t}</p>`).join("")}
