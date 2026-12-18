@@ -20,7 +20,7 @@ const PROJECTS = {
     cover: ["img/robot-1414.jpg"], focus: "center 60%",
     photos: ["img/robot-1414.jpg","img/robot-2118.jpg","img/robot-2109.jpg","img/robot-2120.jpg","img/robot-2106.jpg","img/robot-2107.jpg","img/robot-4410.jpg","img/robot-4442.jpg"],
     text: [
-      "A team built autonomous robot that uses a Pixy camera to find and follow a colored object while its sensors detect and steer around obstacles.",
+      "An autonomous robot that uses a Pixy camera to find and follow a colored object while its sensors detect and steer around obstacles.",
       "We designed the system using cameras, sensors, and op amp circuits, tested it in real conditions, and presented it at the University of Detroit Mercy Celebration of Scholarly Achievement."
     ],
     skills: ["Pixy Camera", "Sensors", "Op Amp Circuits", "Obstacle Avoidance", "Team Build"],
