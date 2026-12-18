@@ -65,27 +65,35 @@ const PROJECTS = {
     ]
   },
   photobooth: {
-    tag: "Hardware and Software",
-    title: "Photobooth",
-    cover: [],            // <- add a photo here, like "img/photobooth-1.jpg"
-    photos: [],           // <- add all photobooth photos here
+    tag: "Microcontrollers",
+    title: "Embedded Photo Booth",
+    cover: ["img/photobooth-front.jpg"], focus: "center 50%",
+    photos: ["img/photobooth-front.jpg","img/photobooth-screen.jpg","img/photobooth-strip2.jpg","img/photobooth-strip1.jpg","img/photobooth-bench.jpg"],
     text: [
-      "An interactive photobooth that captures photos at the press of a button.",
-      "This project brought together hardware, a camera, and programming to create something fun and easy for anyone to use."
+      "A stand alone photo booth built on a TI TM4C123 LaunchPad. A camera shows a live picture on a color display, a button press takes a photo, and a thermal printer prints it as a black and white photo strip and cuts the paper.",
+      "The biggest challenge was fitting the camera, display, printer, and image processing into only 32 kB of RAM. We stored one small gray photo and built every display and printer line one at a time, using 26,718 bytes in total. We also smoothed and dithered each photo so the prints came out clean, and wrote everything in C with TivaWare."
     ],
-    skills: ["Hardware", "Camera", "Programming"],
-    links: []             // <- add { label: "Watch the Video", yt: "VIDEO_ID" }
+    skills: ["Embedded C", "TivaWare", "uDMA", "SPI", "I2C", "UART", "Image Processing"],
+    links: [
+      { label: "Project Report", href: "photobooth-report.pdf" },
+      { label: "View the Code", href: "https://github.com/elcret/Photo-Booth" }
+    ]
   },
   tuner: {
-    tag: "Signal Processing",
-    title: "String Instrument Tuner",
-    cover: [],            // <- add a photo here
-    photos: [],           // <- add all tuner photos here
+    tag: "Electronic Systems",
+    title: "Ukulele Tuner",
+    cover: ["img/tuner-front.jpg"], focus: "center 40%",
+    photos: ["img/tuner-ukulele.jpg","img/tuner-front.jpg","img/tuner-inside.jpg","img/tuner-boards.jpg"],
     text: [
-      "A tuner that listens to a string and shows how close it is to the right note."
+      "A ukulele tuner that listens to a plucked string and lights an LED for flat, in tune, sharp, or way off. A clip on piezo picks up the string, and three op amp stages amplify it, filter out the overtones, and turn it into a clean square wave.",
+      "An Arduino Mega running a Simulink model measures the frequency and compares it to the G, C, E, and A strings. We built and tested the circuit on a breadboard, soldered each stage onto its own board, and designed a 3D printed case with windows to show each stage. The tuner read within about 1 Hz of the real note."
     ],
-    skills: ["Signal Processing", "Sensors"],
-    links: []
+    skills: ["Op Amps", "Sallen Key Filter", "Comparator", "Arduino", "Simulink", "Soldering", "3D Printed Case"],
+    links: [
+      { label: "Project Report", href: "tuner-report.pdf" },
+      { label: "Watch the Video", video: "tuner-video.mp4" },
+      { label: "Download Simulink Model", href: "ukulele-tuner-model.slx" }
+    ]
   }
 };
 
@@ -126,7 +134,7 @@ function renderShow(key) {
     ? p.photos.map((s, i) => `<div class="m-slide ${i ? "" : "show"}"><div class="blur" style="background-image:url('${s}')"></div><img src="${s}" alt="${p.title} photo ${i + 1}"></div>`).join("")
       + `<div class="show-dots">${p.photos.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>`
     : `<div class="show-empty"><span class="ph"></span><p>Photos coming</p></div>`;
-  const vid = p.links.find(l => l.yt);
+  const vid = p.links.find(l => l.yt || l.video);
   const n = ORDER.indexOf(key) + 1;
   info.innerHTML = `
     <span class="show-num">0${n} <em>/ 0${ORDER.length}</em></span>
@@ -137,7 +145,7 @@ function renderShow(key) {
     <div class="show-skills">${p.skills.map(s => `<span>${s}</span>`).join("")}</div>
     <div class="show-btns">
       ${ready ? `<button class="btn btn-dark" data-project="${key}">View Full Project</button>` : ""}
-      ${vid ? `<button class="btn btn-line vid" data-yt="${vid.yt}">Watch the Video</button>` : ""}
+      ${vid ? `<button class="btn btn-line vid" data-yt="${vid.yt || vid.video}">Watch the Video</button>` : ""}
     </div>`;
   info.classList.remove("in"); void info.offsetWidth; info.classList.add("in");
   $$("#showThumbs button").forEach(b => b.classList.toggle("on", b.dataset.k === key));
@@ -285,6 +293,11 @@ function runCounters() {
   });
 }
 
+/* ---------------- VIDEO HELPER (YouTube id or a video file on the site) ---------------- */
+const videoHTML = src => /\.(mp4|webm)$/i.test(src)
+  ? `<video src="${src}" controls autoplay playsinline style="width:100%;height:100%;background:#000"></video>`
+  : `<iframe src="https://www.youtube-nocookie.com/embed/${src}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+
 /* ---------------- MODAL ---------------- */
 const modal = $("#modal");
 const box = $(".modal-box");
@@ -311,8 +324,8 @@ function openProject(key) {
   const slides = p.photos.map((s, i) =>
     `<div class="m-slide ${i ? "" : "show"}"><div class="blur" style="background-image:url('${s}')"></div><img src="${s}" alt="${p.title} photo ${i + 1}"></div>`).join("");
   const dots = p.photos.map((_, i) => `<button class="${i ? "" : "on"}" data-i="${i}" aria-label="Photo ${i + 1}"></button>`).join("");
-  const links = p.links.map(l => l.yt
-    ? `<button data-play="${l.yt}">${l.label}<i>&#9654;</i></button>`
+  const links = p.links.map(l => (l.yt || l.video)
+    ? `<button data-play="${l.yt || l.video}">${l.label}<i>&#9654;</i></button>`
     : `<a href="${l.href}" target="_blank" rel="noopener">${l.label}<i>&nearr;</i></a>`).join("");
 
   openModal(`
@@ -352,7 +365,7 @@ function openProject(key) {
     if (playing) { v.classList.remove("on"); v.innerHTML = ""; auto(); return; }
     clearInterval(slideTimer);
     b.classList.add("active");
-    v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.play}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+    v.innerHTML = videoHTML(b.dataset.play);
     v.classList.add("on");
   });
 }
@@ -362,7 +375,7 @@ document.addEventListener("click", e => {
   if (card) { openProject(card.dataset.project); return; }
   const vid = e.target.closest(".vid[data-yt]");
   if (vid) {
-    openModal(`<div class="m-media"><div class="m-video on"><iframe src="https://www.youtube-nocookie.com/embed/${vid.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div></div>`, "video-only");
+    openModal(`<div class="m-media"><div class="m-video on">${videoHTML(vid.dataset.yt)}</div></div>`, "video-only");
   }
 });
 
